@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🛡️ AI Fraud Detection System</h1>
+    <p class="subtitle">Real-time Email, SMS & URL Security Analysis</p>
+
+    <form method="POST">
+        <textarea name="message" placeholder="Paste SMS, Email or URL here..."></textarea>
+        <button type="submit">🔍 Analyze Threat</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box {{ 'fraud' if 'FRAUD' in result else 'safe' if 'SAFE' in result else 'warn' }}">
+
+        <h2>{{ result }}</h2>
+
+        <div class="metrics">
+            <div class="metric">
+                <p>Confidence</p>
+                <h3>{{ confidence }}%</h3>
+            </div>
+
+            <div class="metric">
+                <p>Risk Level</p>
+                <h3>{{ risk }}</h3>
+            </div>
+        </div>
+
+        <div class="explain">
+            <h3>🔍 Detection Reasons</h3>
+            <ul>
+                {% for word in keywords %}
+                    <li>{{ word }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
